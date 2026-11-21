@@ -27,11 +27,13 @@ class CommunicationButton extends StatelessWidget {
   });
 
   Future<void> _onTap() async {
-    final path = await CustomAudioRepository.instance.get(item.id);
+    final path = item.isCustom
+        ? item.audioPath
+        : await CustomAudioRepository.instance.get(item.id);
     if (path == null ||
         !await File(path).exists() ||
         !await AudioPlayerService.instance.play(path)) {
-      await tts.speak(tr.t(item.id));
+      await tts.speak(item.isCustom ? item.ttsText : tr.t(item.id));
     }
     onAdicionarFrase?.call();
   }
@@ -39,7 +41,7 @@ class CommunicationButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cor = selecionado ? Theme.of(context).colorScheme.primary : null;
-    final rotulo = tr.t(item.id);
+    final rotulo = item.isCustom ? item.label : tr.t(item.id);
 
     return Semantics(
       button: true,

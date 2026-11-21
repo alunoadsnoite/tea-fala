@@ -6,7 +6,7 @@ import 'package:tea_fala/core/theme/tts_service.dart';
 import 'package:tea_fala/data/models/communication_item.dart';
 import 'package:tea_fala/data/repositories/communication_repository.dart';
 import 'package:tea_fala/presentation/widgets/communication_button.dart';
-import 'package:tea_fala/presentation/screens/frase_screen.dart';
+import 'package:tea_fala/data/repositories/custom_icon_repository.dart';
 
 /// Tela de uma categoria: grade de ícones de comunicação.
 class CategoriaScreen extends StatefulWidget {
@@ -32,6 +32,30 @@ class CategoriaScreen extends StatefulWidget {
 class _CategoriaScreenState extends State<CategoriaScreen> {
   final List<CommunicationItem> _frase = [];
 
+  List<CommunicationItem> _customItems = [];
+
+  @override
+  void initState() {
+    super.initState();
+    _loadCustomItems();
+  }
+
+  Future<void> _loadCustomItems() async {
+    final items = await CustomIconRepository.instance.getAll();
+    if (!mounted) return;
+    setState(() {
+      _customItems = items
+          .where((item) => item.categoryId == widget.categoria.id)
+          .toList();
+    });
+  }
+
+  String _label(CommunicationItem item) =>
+      item.isCustom ? item.label : widget.tr.t(item.id);
+
+  String _spokenText(CommunicationItem item) =>
+      item.isCustom ? item.ttsText : widget.tr.t(item.id);
+
   void _adicionarFrase(CommunicationItem item) {
     setState(() {
       _frase.add(item);
@@ -53,7 +77,10 @@ class _CategoriaScreenState extends State<CategoriaScreen> {
   @override
   Widget build(BuildContext context) {
     final repo = CommunicationRepository.instance;
-    final itens = repo.itemsByCategory(widget.categoria.id);
+    final itens = [
+      ...repo.itemsByCategory(widget.categoria.id),
+      ..._customItems,
+    ];
     final colors = Theme.of(context).colorScheme;
 
     return Scaffold(
@@ -98,8 +125,8 @@ class _CategoriaScreenState extends State<CategoriaScreen> {
                                   label: Text(
                                     widget.appState.imagesOnly
                                         ? item.emoji
-                                        : '${item.emoji} ${widget.tr.t(item.id)}',
-                                    semanticsLabel: widget.tr.t(item.id),
+                                        : '${item.emoji} ${_label(item)}',
+                                    semanticsLabel: _label(item),
                                   ),
                                   deleteIcon: const Icon(Icons.close, size: 18),
                                   onDeleted: () => _removerDaFrase(i),
@@ -130,7 +157,7 @@ class _CategoriaScreenState extends State<CategoriaScreen> {
                               label: Text(widget.tr.t('readPhrase')),
                               onPressed: () async {
                                 final texto = _frase
-                                    .map((i) => widget.tr.t(i.id))
+                                    .map(_spokenText)
                                     .join(', ');
                                 await widget.tts.speak(texto);
                               },
@@ -191,7 +218,7 @@ class _CategoriaScreenState extends State<CategoriaScreen> {
       floatingActionButton: _frase.isNotEmpty
           ? FloatingActionButton.extended(
               onPressed: () async {
-                final texto = _frase.map((i) => widget.tr.t(i.id)).join(', ');
+                final texto = _frase.map(_spokenText).join(', ');
                 await widget.tts.speak(texto);
               },
               icon: const Icon(Icons.volume_up),

@@ -9,6 +9,8 @@ import 'package:tea_fala/core/language/language_service.dart';
 import 'package:tea_fala/core/language/translation_service.dart';
 import 'package:tea_fala/presentation/screens/home_screen.dart';
 import 'package:tea_fala/presentation/screens/settings_screen.dart';
+import 'package:tea_fala/presentation/screens/splash_screen.dart';
+import 'package:tea_fala/presentation/screens/emergency_screen.dart';
 
 void main() {
   // Captura erros não tratados para não travar silenciosamente.
@@ -97,6 +99,15 @@ class _TeaFalaAppState extends State<TeaFalaApp> {
 
   @override
   Widget build(BuildContext context) {
+    // Mostra splash screen enquanto inicializa
+    if (!_pronto) {
+      return const MaterialApp(
+        key: ValueKey('splash'),
+        debugShowCheckedModeBanner: false,
+        home: SplashScreen(),
+      );
+    }
+
     final tr = _tr ?? TranslationService(_language);
 
     return MaterialApp(
@@ -124,14 +135,15 @@ class _TeaFalaAppState extends State<TeaFalaApp> {
       ),
       routes: {
         '/settings': (_) => SettingsScreen(
-              theme: _theme,
-              language: _language,
-              appState: _appState,
-              tr: tr,
-              audioRecord: _audioRecord,
-              onLanguageChanged: _onLanguageChanged,
-              onThemeChanged: _onThemeChanged,
-            ),
+          theme: _theme,
+          language: _language,
+          appState: _appState,
+          tr: tr,
+          audioRecord: _audioRecord,
+          onLanguageChanged: _onLanguageChanged,
+          onThemeChanged: _onThemeChanged,
+        ),
+        '/emergency': (_) => EmergencyScreen(tts: _tts, tr: tr),
       },
     );
   }

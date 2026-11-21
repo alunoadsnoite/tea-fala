@@ -34,7 +34,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byIcon(Icons.settings));
     await tester.pumpAndSettle();
-    expect(find.byIcon(Icons.mic), findsNothing);
+    expect(find.text('Meus ícones'), findsOneWidget);
     await tester.tap(find.byType(Switch));
     await tester.pumpAndSettle();
     Navigator.of(tester.element(find.byType(Switch))).pop();
