@@ -14,8 +14,9 @@ Um aplicativo Flutter, Dart e Kotlin para auxiliar pessoas com TEA (Transtorno d
 
 ## Funcionalidades
 
-- **Quadro de comunicação**: 54 ícones organizados em 5 categorias (Necessidades, Pessoas, Emoções, Lugares, Ações)
+- **Quadro de comunicação**: 56 ícones organizados em 5 categorias (Necessidades, Pessoas, Emoções, Lugares, Ações)
 - **Síntese de fala (TTS)**: fala em português do Brasil, inglês ou espanhol, velocidade reduzida para melhor compreensão
+- **Áudio essencial offline (PT-BR)**: Sim, Não, Pare, Quero ajuda, Quero uma pausa e Vou ao banheiro têm áudio sintético incluído no app. Vozes personalizadas já salvas continuam tendo prioridade.
 - **Frase completa**: monta frases tocando ícones e lê tudo junto
 - **Texto livre**: digite qualquer texto e ouça em voz alta
 - **Configurações**: tema claro/escuro/automático, idiomas (Português/Inglês/Espanhol)

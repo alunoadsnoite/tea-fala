@@ -8,6 +8,11 @@ class CommunicationItem {
   final bool isFavorite;
   final int order;
 
+  /// Se verdadeiro, o item foi criado pelo usuário (customizado).
+  final bool isCustom;
+
+  final String? audioPath;
+
   const CommunicationItem({
     required this.id,
     required this.label,
@@ -16,6 +21,8 @@ class CommunicationItem {
     required this.categoryId,
     this.isFavorite = false,
     this.order = 0,
+    this.isCustom = false,
+    this.audioPath,
   });
 
   CommunicationItem copyWith({
@@ -26,6 +33,8 @@ class CommunicationItem {
     String? categoryId,
     bool? isFavorite,
     int? order,
+    bool? isCustom,
+    String? audioPath,
   }) {
     return CommunicationItem(
       id: id ?? this.id,
@@ -35,6 +44,8 @@ class CommunicationItem {
       categoryId: categoryId ?? this.categoryId,
       isFavorite: isFavorite ?? this.isFavorite,
       order: order ?? this.order,
+      isCustom: isCustom ?? this.isCustom,
+      audioPath: audioPath ?? this.audioPath,
     );
   }
 
@@ -47,6 +58,8 @@ class CommunicationItem {
       'categoryId': categoryId,
       'isFavorite': isFavorite ? 1 : 0,
       'order': order,
+      if (audioPath != null) 'audioPath': audioPath,
+      'isCustom': isCustom ? 1 : 0,
     };
   }
 
@@ -59,6 +72,8 @@ class CommunicationItem {
       categoryId: map['categoryId'] as String,
       isFavorite: (map['isFavorite'] as int) == 1,
       order: map['order'] as int,
+      isCustom: map['isCustom'] == 1,
+      audioPath: map['audioPath'] as String?,
     );
   }
 }

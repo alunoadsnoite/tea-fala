@@ -3,11 +3,24 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tea_fala/core/language/language_service.dart';
+import 'package:tea_fala/core/theme/communication_speech.dart';
 import 'package:tea_fala/core/language/translation_service.dart';
 import 'package:tea_fala/data/repositories/communication_repository.dart';
 import 'package:tea_fala/main.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  test('Os seis áudios essenciais estão no pacote', () async {
+    expect(essentialPortugueseAudio, hasLength(6));
+    for (final path in essentialPortugueseAudio.values) {
+      final audio = await rootBundle.load('assets/$path');
+      expect(audio.lengthInBytes, greaterThan(44));
+      expect(audio.getUint32(0), 0x52494646); // RIFF
+      expect(audio.getUint32(8), 0x57415645); // WAVE
+    }
+  });
+
   testWidgets('Cartões mantêm rótulos acessíveis e falam no modo só imagens', (
     tester,
   ) async {
@@ -34,7 +47,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byIcon(Icons.settings));
     await tester.pumpAndSettle();
-    expect(find.byIcon(Icons.mic), findsNothing);
+    expect(find.text('Meus ícones'), findsOneWidget);
     await tester.tap(find.byType(Switch));
     await tester.pumpAndSettle();
     Navigator.of(tester.element(find.byType(Switch))).pop();
@@ -44,17 +57,23 @@ void main() {
 
     final card = find.descendant(
       of: find.byType(GridView),
-      matching: find.bySemanticsLabel('Quero uma pausa'),
+      matching: find.bySemanticsLabel('Quero silêncio'),
     );
     await tester.scrollUntilVisible(card.hitTestable(), 150);
-    expect(find.text('Quero uma pausa'), findsNothing);
+    expect(find.text('Quero silêncio'), findsNothing);
     await tester.tap(card);
     await tester.pumpAndSettle();
-    expect(spoken, ['Quero uma pausa']);
+    expect(spoken, ['Quero silêncio']);
 
     await tester.tap(find.widgetWithText(ElevatedButton, 'Ler a frase'));
     await tester.pumpAndSettle();
-    expect(spoken, ['Quero uma pausa', 'Quero uma pausa']);
+    expect(spoken, ['Quero silêncio', 'Quero silêncio']);
+
+    await tester.tap(find.text('Mostrar frase'));
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(SelectableText, 'Quero silêncio'), findsOneWidget);
+    Navigator.of(tester.element(find.byType(AlertDialog))).pop();
+    await tester.pumpAndSettle();
 
     // A long phrase must leave space to keep using the cards on a short screen.
     tester.view.devicePixelRatio = 1;
@@ -102,7 +121,7 @@ void main() {
           }
         }
       }
-      expect(ids, hasLength(54));
+      expect(ids, hasLength(56));
       await language.setLanguage(AppLanguage.pt);
     },
   );
