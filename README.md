@@ -12,6 +12,8 @@ TEA Fala - Quadro de Comunicação Offline para o público TEA
 
 Um aplicativo Flutter, Dart e Kotlin para auxiliar pessoas com TEA (Transtorno do Espectro Autista) na comunicação aumentativa e alternativa (CAA), sem conta e sem rastreamento. O quadro funciona offline.
 
+> **Estado:** em revisão para inclusão no F-Droid ([MR !58948](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/58948)) — ainda não está no catálogo. Até lá, a instalação é compilando o código (veja [Desenvolver e testar](#desenvolver-e-testar)).
+
 ## Funcionalidades
 
 - **Quadro de comunicação**: 56 ícones organizados em 5 categorias (Necessidades, Pessoas, Emoções, Lugares, Ações)
