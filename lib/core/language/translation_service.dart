@@ -10,6 +10,7 @@ class TranslationService {
 
   static final Map<String, Map<String, String>> _translations = {
     'pt': {
+      'iconsCount': 'ícones',
       'noSavedPhrases': 'Nenhuma frase salva ainda.',
       'privacyNotice': 'As mensagens com áudio incluído tocam no aparelho. Para sintetizar outras frases, o texto é entregue ao serviço de voz selecionado no Android. O uso offline depende da voz instalada. Frases salvas ficam neste aparelho e podem ser apagadas aqui. Evite enviar dados de crianças por e-mail.',
       'deleteSavedPhrases': 'Apagar frases salvas',
@@ -123,6 +124,7 @@ class TranslationService {
       'trocar_roupa': "Vou trocar de roupa",
     },
     'en': {
+      'iconsCount': 'icons',
       'noSavedPhrases': 'No phrases saved yet.',
       'privacyNotice': 'Bundled recordings play on this device. For other synthesized phrases, text is passed to the selected Android speech service. Offline speech depends on the installed voice. Saved phrases stay on this device and can be deleted here. Avoid emailing children’s data.',
       'deleteSavedPhrases': 'Delete saved phrases',
@@ -235,6 +237,7 @@ class TranslationService {
       'trocar_roupa': "I’ll change clothes",
     },
     'es': {
+      'iconsCount': 'iconos',
       'noSavedPhrases': 'Todavía no hay frases guardadas.',
       'privacyNotice': 'Los audios incluidos se reproducen en este dispositivo. Para sintetizar otras frases, el texto se entrega al servicio de voz seleccionado en Android. La voz sin conexión depende de la voz instalada. Las frases guardadas quedan en este dispositivo y se pueden borrar aquí. Evita enviar datos de menores por correo.',
       'deleteSavedPhrases': 'Borrar frases guardadas',
