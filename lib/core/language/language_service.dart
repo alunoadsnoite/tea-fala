@@ -59,12 +59,30 @@ class LanguageService {
       if (value != null) {
         _language = AppLanguage.values.firstWhere(
           (e) => e.code == value,
-          orElse: () => AppLanguage.pt,
+          orElse: () => _systemLanguage(),
         );
+      } else {
+        _language = _systemLanguage();
       }
     } catch (e) {
       debugPrint('LanguageService.init falhou (não crítico): $e');
     }
+  }
+
+  /// Idioma do aparelho, limitado aos três que o app tem. Vale só no primeiro
+  /// início: depois disso a escolha em Configurações manda.
+  AppLanguage _systemLanguage() {
+    for (final locale in PlatformDispatcher.instance.locales) {
+      switch (locale.languageCode.toLowerCase()) {
+        case 'pt':
+          return AppLanguage.pt;
+        case 'en':
+          return AppLanguage.en;
+        case 'es':
+          return AppLanguage.es;
+      }
+    }
+    return AppLanguage.pt;
   }
 
   Future<void> setLanguage(AppLanguage language) async {
