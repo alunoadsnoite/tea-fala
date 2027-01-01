@@ -53,7 +53,8 @@ class HomeScreen extends StatelessWidget {
           return _CategoriaCard(
             emoji: cat.emoji,
             nome: tr.t(cat.nameKey),
-            total: '${repo.itemsByCategory(cat.id).length} ícones',
+            total:
+                '${repo.itemsByCategory(cat.id).length} ${tr.t('iconsCount')}',
             onTap: () {
               Navigator.push(
                 context,
