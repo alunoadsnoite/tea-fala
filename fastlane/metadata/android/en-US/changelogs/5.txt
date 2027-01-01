@@ -1,0 +1,1 @@
+The Phrase screen works again: text field, buttons and saved phrases are visible. The app starts in the phone language and the icon count is translated.
