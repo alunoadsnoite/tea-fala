@@ -11,7 +11,8 @@ void main() {
   testWidgets('Cartões mantêm rótulos acessíveis e falam no modo só imagens', (
     tester,
   ) async {
-    SharedPreferences.setMockInitialValues({});
+    // Idioma fixo no teste: o app segue o idioma do sistema na primeira abertura.
+    SharedPreferences.setMockInitialValues({'app_language_code': 'pt'});
     final spoken = <String>[];
     const ttsChannel = MethodChannel('flutter_tts');
     tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(ttsChannel, (
