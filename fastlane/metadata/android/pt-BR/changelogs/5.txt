@@ -1,0 +1,1 @@
+A tela Frase volta a funcionar: campo de texto, botões e frases salvas aparecem. O app abre no idioma do celular e a contagem de ícones é traduzida.
